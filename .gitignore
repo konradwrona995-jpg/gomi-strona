@@ -1,0 +1,8 @@
+# Zapytania z formularza (dane osobowe klientów) – nie trafiają do repozytorium
+data/*
+!data/.htaccess
+
+# Pliki systemowe i paczki
+*.zip
+.DS_Store
+Thumbs.db
