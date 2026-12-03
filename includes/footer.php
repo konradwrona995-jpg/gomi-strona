@@ -40,7 +40,7 @@
             <span class="dim-sign-pill"><img src="assets/img/dim-podpis.png" alt="DIM" width="80" height="40"></span>
             <span class="dim-sign-text">production</span>
         </a>
-        <a href="polityka-prywatnosci.php">Polityka prywatności</a>
+        <a href="polityka-prywatnosci">Polityka prywatności</a>
     </div>
 </footer>
 

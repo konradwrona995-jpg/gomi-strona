@@ -1,7 +1,7 @@
 <?php
 $pageTitle  = 'Usługi – odśnieżanie i zamiatanie mechaniczne';
 $activePage = 'uslugi';
-$pageDesc   = 'Odśnieżanie pługiem, zamiatanie mechaniczne i oczyszczanie terenów zakładów.';
+$pageDesc   = 'Odśnieżanie pługiem, zamiatanie mechaniczne i oczyszczanie terenów zakładów w Dąbrowie Górniczej i Zagłębiu. Własny sprzęt, umowy sezonowe, czynne 24/7.';
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/icons.php';
 
@@ -76,7 +76,7 @@ $uslugi = [
                 <p class="service__lead"><?= e($u['lead']) ?></p>
                 <div class="service__meta">
                     <span class="service__price"><?= e($u['price']) ?></span>
-                    <a href="kontakt.php?usluga=<?= urlencode($u['id']) ?>#formularz" class="btn btn--accent">Zapytaj o termin</a>
+                    <a href="kontakt?usluga=<?= urlencode($u['id']) ?>#formularz" class="btn btn--accent">Zapytaj o termin</a>
                 </div>
             </div>
             <div class="service__side">

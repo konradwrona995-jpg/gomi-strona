@@ -29,8 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $dane[$k] = trim((string)($_POST[$k] ?? ''));
     }
 
-    // honeypot (pole niewidoczne dla ludzi)
-    if (!empty($_POST['website'])) {
+    // honeypot (pole niewidoczne dla ludzi) + zbyt szybkie wysłanie formularza (boty)
+    $czas = (int)($_POST['t'] ?? 0);
+    if (!empty($_POST['website']) || ($czas > 0 && time() - $czas < 3)) {
         $wyslano = true;
     } else {
         if (mb_strlen($dane['imie']) < 2)                 $bledy['imie'] = 'Podaj imię i nazwisko.';
@@ -63,7 +64,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ];
                 if ($dane['email'] !== '') $naglowki[] = 'Reply-To: ' . $dane['email'];
                 $temat = '=?UTF-8?B?' . base64_encode('Zapytanie ze strony: ' . $dane['imie']) . '?=';
-                @mail($firma['email'], $temat, $tresc, implode("\r\n", $naglowki));
+                if (!@mail($firma['email'], $temat, $tresc, implode("\r\n", $naglowki))) {
+                    error_log('GOMI formularz: mail() nie wysłał zapytania na ' . $firma['email']);
+                }
             }
 
             // 2) Kopia zapytania w pliku data/zapytania.csv (zawsze – na wypadek problemów z pocztą)
@@ -77,7 +80,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     fwrite($fh, "\xEF\xBB\xBF");
                     fputcsv($fh, ['data', 'imie', 'firma', 'telefon', 'email', 'adres', 'powierzchnia', 'usluga', 'pakiet', 'wiadomosc'], ';');
                 }
-                fputcsv($fh, array_merge([date('Y-m-d H:i')], array_values($dane)), ';');
+                // Ochrona przed formułami Excela (CSV injection): wartości zaczynające się od = + - @ dostają apostrof
+                $bezpieczne = array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v, array_values($dane));
+                fputcsv($fh, array_merge([date('Y-m-d H:i')], $bezpieczne), ';');
                 fclose($fh);
                 $wyslano = true;
                 $dane = array_map(fn() => '', $dane);
@@ -154,7 +159,7 @@ function cls(array $b, string $k): string {
                 <div class="alert alert--err"><?= isset($bledy['_']) ? e($bledy['_']) : 'Popraw zaznaczone pola.' ?></div>
             <?php endif; ?>
 
-            <form method="post" action="kontakt.php#formularz" novalidate>
+            <form method="post" action="kontakt#formularz" novalidate>
                 <div class="field--row">
                     <div class="field<?= cls($bledy, 'imie') ?>">
                         <label for="imie">Imię i nazwisko *</label>
@@ -214,10 +219,11 @@ function cls(array $b, string $k): string {
                     <?= err($bledy, 'wiadomosc') ?>
                 </div>
                 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="t" value="<?= time() ?>">
                 <div class="field<?= cls($bledy, 'zgoda') ?>">
                     <label class="checkbox">
                         <input type="checkbox" name="zgoda" value="1" required>
-                        <span>Zapoznałem(-am) się z <a href="polityka-prywatnosci.php" target="_blank">polityką prywatności</a> i wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. *</span>
+                        <span>Zapoznałem(-am) się z <a href="polityka-prywatnosci" target="_blank">polityką prywatności</a> i wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. *</span>
                     </label>
                     <?= err($bledy, 'zgoda') ?>
                 </div>

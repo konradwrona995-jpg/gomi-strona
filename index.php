@@ -13,8 +13,8 @@ require __DIR__ . '/includes/icons.php';
         <h1>Odśnieżanie placów <span>i terenów zakładów</span></h1>
         <p class="hero__lead">Ciągniki z pługami i zamiatarkami. Utrzymujemy w czystości place, parkingi, drogi wewnętrzne i tereny przemysłowe – zimą i latem.</p>
         <div class="hero__actions">
-            <a href="kontakt.php#formularz" class="btn btn--dark btn--lg">Skontaktuj się z nami</a>
-            <a href="cennik.php" class="btn btn--ghost btn--lg">Zobacz cennik</a>
+            <a href="kontakt#formularz" class="btn btn--dark btn--lg">Skontaktuj się z nami</a>
+            <a href="cennik" class="btn btn--ghost btn--lg">Zobacz cennik</a>
         </div>
         <div class="hero__stats">
             <div><strong>24/7</strong><span>czynne całą dobę</span></div>
@@ -38,21 +38,21 @@ require __DIR__ . '/includes/icons.php';
                 <div class="card__icon"><?= icon('plow') ?></div>
                 <h3>Odśnieżanie pługiem</h3>
                 <p>Place, parkingi, drogi dojazdowe i tereny zakładów. Pług lemieszowy lub wielopozycyjny na ciągniku.</p>
-                <a class="card__link" href="uslugi.php#odsniezanie">Szczegóły →</a>
+                <a class="card__link" href="uslugi#odsniezanie">Szczegóły →</a>
             </article>
             <article class="card reveal">
                 <span class="tag tag--all">Cały rok</span>
                 <div class="card__icon"><?= icon('broom') ?></div>
                 <h3>Zamiatanie mechaniczne</h3>
                 <p>Zamiatarka ciągnikowa z koszem – piasek, błoto, liście, resztki po budowie. Place, hale, drogi.</p>
-                <a class="card__link" href="uslugi.php#zamiatanie">Szczegóły →</a>
+                <a class="card__link" href="uslugi#zamiatanie">Szczegóły →</a>
             </article>
             <article class="card reveal">
                 <span class="tag tag--all">Cały rok</span>
                 <div class="card__icon"><?= icon('factory') ?></div>
                 <h3>Oczyszczanie terenów zakładów</h3>
                 <p>Kompleksowe utrzymanie terenów przemysłowych, magazynów i baz logistycznych według harmonogramu.</p>
-                <a class="card__link" href="uslugi.php#zaklady">Szczegóły →</a>
+                <a class="card__link" href="uslugi#zaklady">Szczegóły →</a>
             </article>
         </div>
     </div>

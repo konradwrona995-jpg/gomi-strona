@@ -4,7 +4,7 @@ $pageTitle  = $pageTitle  ?? $firma['podtytul'];
 $activePage = $activePage ?? 'index';
 $pageDesc   = $pageDesc   ?? 'Odśnieżanie placów, parkingów i terenów zakładów ciągnikami z osprzętem. Zamiatanie mechaniczne.';
 $plik       = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
-$canonical  = base_url() . '/' . ($plik === 'index.php' ? '' : $plik);
+$canonical  = base_url() . '/' . ($plik === 'index.php' ? '' : preg_replace('/\.php$/', '', $plik));
 $noindex    = $noindex ?? false;
 
 // Dane firmy dla Google (schema.org / LocalBusiness)
@@ -24,7 +24,9 @@ $schema = [
         'addressLocality' => trim(substr($firma['miasto'], 6)),
         'addressCountry'  => 'PL',
     ],
-    'areaServed' => $firma['obszar'],
+    'image'     => base_url() . '/assets/img/og-image.png',
+    'logo'      => base_url() . '/assets/img/apple-touch-icon.png',
+    'areaServed' => [$firma['obszar'], 'Zagłębie Dąbrowskie'],
     'openingHoursSpecification' => [[
         '@type'     => 'OpeningHoursSpecification',
         'dayOfWeek' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
@@ -45,7 +47,9 @@ if ($firma['email'] !== '') $schema['email'] = $firma['email'];
     <?php if ($noindex): ?><meta name="robots" content="noindex"><?php endif; ?>
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta name="theme-color" content="#f58220">
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pl_PL">
@@ -54,6 +58,9 @@ if ($firma['email'] !== '') $schema['email'] = $firma['email'];
     <meta property="og:description" content="<?= e($pageDesc) ?>">
     <meta property="og:url" content="<?= e($canonical) ?>">
     <meta property="og:image" content="<?= e(base_url()) ?>/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
     <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css">

@@ -997,3 +997,26 @@ p  { margin: 0 0 1em; }
     .lightbox { padding: 60px 10px; }
     .lightbox__prev, .lightbox__next { top: auto; bottom: 14px; transform: none; }
 }
+
+/* ---------- Poprawki: cennik i stopka na telefonie ---------- */
+@media (max-width: 640px) {
+    .price-table--stack { min-width: 0; }
+    .price-table--stack thead { display: none; }
+    .price-table--stack tbody tr:not(.group) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--ice-200);
+    }
+    .price-table--stack tbody tr:not(.group) td { padding: 0; border: 0; text-align: left; }
+    .price-table--stack tbody tr:not(.group) td:first-child { grid-column: 1 / -1; }
+    .price-table--stack tbody tr:not(.group) td[data-label="Jednostka"] { color: var(--text-2); font-size: .92rem; }
+    .price-table--stack tbody tr:not(.group) td[data-label="Jednostka"]::before { content: 'za '; }
+    .price-table--stack tbody tr:not(.group) td:last-child { text-align: right; font-weight: 700; color: var(--accent-d); white-space: nowrap; }
+    .price-table--stack tr.group td { display: block; padding: 10px 16px; }
+
+    .footer__list a, .footer__bottom a { display: inline-block; padding: 6px 0; }
+    .footer__list li { margin-bottom: 2px; }
+}
+@media (max-width: 640px) { .price-table--stack td.no-unit { visibility: hidden; } }

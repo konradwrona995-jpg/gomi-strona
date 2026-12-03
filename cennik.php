@@ -34,7 +34,7 @@ require __DIR__ . '/includes/icons.php';
                     <li>Rozliczenie za faktyczny czas pracy</li>
                     <li>Faktura VAT</li>
                 </ul>
-                <a href="kontakt.php?pakiet=wezwanie#formularz" class="btn btn--outline btn--block">Zamów wyjazd</a>
+                <a href="kontakt?pakiet=wezwanie#formularz" class="btn btn--outline btn--block">Zamów wyjazd</a>
             </div>
 
             <div class="plan plan--featured reveal">
@@ -48,7 +48,7 @@ require __DIR__ . '/includes/icons.php';
                     <li>Gwarantowany czas reakcji</li>
                     <li>Miesięczny raport wyjazdów</li>
                 </ul>
-                <a href="kontakt.php?pakiet=sezon#formularz" class="btn btn--accent btn--block">Zapytaj o ofertę</a>
+                <a href="kontakt?pakiet=sezon#formularz" class="btn btn--accent btn--block">Zapytaj o ofertę</a>
             </div>
 
             <div class="plan reveal">
@@ -62,7 +62,7 @@ require __DIR__ . '/includes/icons.php';
                     <li>Sprzątanie po zimie w cenie</li>
                     <li>Jeden opiekun i jedna faktura</li>
                 </ul>
-                <a href="kontakt.php?pakiet=caloroczna#formularz" class="btn btn--outline btn--block">Umów oględziny</a>
+                <a href="kontakt?pakiet=caloroczna#formularz" class="btn btn--outline btn--block">Umów oględziny</a>
             </div>
         </div>
     </div>
@@ -74,25 +74,25 @@ require __DIR__ . '/includes/icons.php';
         <div class="section__head reveal">
             <span class="eyebrow">Stawki</span>
             <h2>Cennik usług</h2>
-            <p>Przykładowe stawki – do uzupełnienia przez firmę.</p>
+            <p>Orientacyjne stawki netto. Dokładną cenę podajemy po oględzinach terenu.</p>
         </div>
         <div class="price-table-wrap reveal">
-            <table class="price-table">
+            <table class="price-table price-table--stack">
                 <thead>
                     <tr><th>Usługa</th><th>Jednostka</th><th>Cena netto</th></tr>
                 </thead>
                 <tbody>
                     <tr class="group"><td colspan="3">Zima</td></tr>
-                    <tr><td><strong>Odśnieżanie ciągnikiem z pługiem</strong><small>place, parkingi, drogi wewnętrzne</small></td><td>1 h</td><td>180 – 250 zł</td></tr>
-                    <tr><td><strong>Gotowość / dyżur zimowy</strong><small>ryczałt za pozostawanie w gotowości</small></td><td>miesiąc</td><td>od 300 zł</td></tr>
+                    <tr><td data-label="Usługa"><strong>Odśnieżanie ciągnikiem z pługiem</strong><small>place, parkingi, drogi wewnętrzne</small></td><td data-label="Jednostka">1 h</td><td data-label="Cena netto">180 – 250 zł</td></tr>
+                    <tr><td data-label="Usługa"><strong>Gotowość / dyżur zimowy</strong><small>ryczałt za pozostawanie w gotowości</small></td><td data-label="Jednostka">miesiąc</td><td data-label="Cena netto">od 300 zł</td></tr>
 
                     <tr class="group"><td colspan="3">Cały rok</td></tr>
-                    <tr><td><strong>Zamiatanie mechaniczne</strong><small>zamiatarka ciągnikowa z koszem</small></td><td>1 h</td><td>160 – 220 zł</td></tr>
+                    <tr><td data-label="Usługa"><strong>Zamiatanie mechaniczne</strong><small>zamiatarka ciągnikowa z koszem</small></td><td data-label="Jednostka">1 h</td><td data-label="Cena netto">160 – 220 zł</td></tr>
 
 
                     <tr class="group"><td colspan="3">Dodatkowe</td></tr>
-                    <tr><td><strong>Dojazd</strong><small>do 15 km od bazy – gratis</small></td><td>1 km</td><td>3 zł</td></tr>
-                    <tr><td><strong>Dopłata nocna / świąteczna</strong><small>22:00–6:00, niedziele i święta</small></td><td>—</td><td>+20%</td></tr>
+                    <tr><td data-label="Usługa"><strong>Dojazd</strong><small>do 15 km od bazy – gratis</small></td><td data-label="Jednostka">1 km</td><td data-label="Cena netto">3 zł</td></tr>
+                    <tr><td data-label="Usługa"><strong>Dopłata nocna / świąteczna</strong><small>22:00–6:00, niedziele i święta</small></td><td data-label="Jednostka" class="no-unit">—</td><td data-label="Cena netto">+20%</td></tr>
                 </tbody>
             </table>
         </div>

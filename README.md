@@ -16,6 +16,7 @@ Na żywo: https://gomi-uslugi.pl
 | `includes/config.php` | **Dane firmy** (nazwa, telefon, e-mail, adres, NIP, godziny) – zmiana tutaj zmienia je na całej stronie |
 | `includes/header.php`, `footer.php` | Wspólny nagłówek (SEO, dane dla Google) i stopka |
 | `index.php`, `uslugi.php`, `cennik.php`, `kontakt.php`, `polityka-prywatnosci.php`, `404.php` | Podstrony |
+| `router.php` | Tylko do testów lokalnych z `php -S` |
 | `sitemap.php`, `robots.php` | Mapa strony i robots.txt (podpięte pod `/sitemap.xml` i `/robots.txt` w `.htaccess`) |
 | `assets/css/style.css` | Wygląd strony |
 | `assets/js/main.js` | Menu mobilne, animacje, galeria z powiększaniem |
@@ -29,8 +30,10 @@ Z XAMPP-em: skopiuj folder do `htdocs` i wejdź na `http://localhost/<nazwa-fold
 Albo bez Apache:
 
 ```
-php -S localhost:8096
+php -S localhost:8096 router.php
 ```
+
+`router.php` udaje reguły z `.htaccess` (czyste adresy `/uslugi`, `/cennik`…), więc lokalnie działa tak samo jak na serwerze. Na serwerze nie jest używany.
 
 ## Formularz kontaktowy
 

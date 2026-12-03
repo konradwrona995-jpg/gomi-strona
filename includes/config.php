@@ -27,7 +27,7 @@ function base_url(): string {
 }
 
 // Podstrony do mapy strony (sitemap.xml)
-$strony = ['', 'uslugi.php', 'cennik.php', 'kontakt.php', 'polityka-prywatnosci.php'];
+$strony = ['', 'uslugi', 'cennik', 'kontakt', 'polityka-prywatnosci'];
 
 function tel_link(string $tel): string {
     return 'tel:' . preg_replace('/[^0-9+]/', '', $tel);
@@ -39,9 +39,9 @@ function e(string $s): string {
 
 $menu = [
     'index'   => ['Strona główna', './'],
-    'uslugi'  => ['Usługi', 'uslugi.php'],
-    'cennik'  => ['Cennik', 'cennik.php'],
-    'kontakt' => ['Kontakt', 'kontakt.php'],
+    'uslugi'  => ['Usługi', 'uslugi'],
+    'cennik'  => ['Cennik', 'cennik'],
+    'kontakt' => ['Kontakt', 'kontakt'],
 ];
 
 // Zdjęcie z folderu assets/img/realizacje – WebP z zapasowym JPG, ładowane leniwie

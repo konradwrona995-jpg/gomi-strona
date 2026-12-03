@@ -16,7 +16,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section">
     <div class="container prose">
-        <p>Przejdź na <a href="./">stronę główną</a>, zobacz <a href="uslugi.php">nasze usługi</a> albo zadzwoń: <a href="<?= tel_link($firma['telefon']) ?>"><?= e($firma['telefon']) ?></a>.</p>
+        <p>Przejdź na <a href="./">stronę główną</a>, zobacz <a href="uslugi">nasze usługi</a> albo zadzwoń: <a href="<?= tel_link($firma['telefon']) ?>"><?= e($firma['telefon']) ?></a>.</p>
     </div>
 </section>
 
